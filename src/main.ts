@@ -6,10 +6,10 @@ async function main(): Promise<void> {
   core.setSecret(sharedSecret);
 
   if (sharedSecret.length !== 28 || !sharedSecret.endsWith('=')) {
-    throw new Error('shared-secret must be the 28-character Base64 shared_secret of a maFile.');
+    throw new Error('Invalid shared-secret: expected a 28-character Base64 string.');
   }
 
-  // Steam validates codes against its own clock; use the runner's clock only when the query fails.
+  // Use Steam server time to match Steam validation; fall back to local time on failure.
   const time = await steamTime().catch(() => Math.floor(Date.now() / 1000));
   const code = authCode(sharedSecret, time);
 

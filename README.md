@@ -1,6 +1,6 @@
 # Steam TOTP
 
-Generates a Steam Guard code from a shared secret. Intended for workflows that sign in to Steam.
+Generates a Steam Guard TOTP code from a shared secret for workflows that sign in to Steam.
 
 ## Usage
 
@@ -25,23 +25,23 @@ deploy-steam:
 
 ## Inputs
 
-| Name            | Description                                                               |
-| --------------- | ------------------------------------------------------------------------- |
-| `shared-secret` | Steam Guard shared secret (Base64). The `shared_secret` value of a maFile |
+| Name            | Description                                                                     |
+| --------------- | ------------------------------------------------------------------------------- |
+| `shared-secret` | Required. 28-character Base64 Steam Guard shared secret (`shared_secret` field) |
 
 ## Outputs
 
-| Name   | Description                            |
-| ------ | -------------------------------------- |
-| `code` | Steam Guard code, valid for 30 seconds |
+| Name   | Description                           |
+| ------ | ------------------------------------- |
+| `code` | Steam Guard code valid for 30 seconds |
 
 ## Requirements and behavior
 
-- The code is computed from the time of the Steam servers. The runner's clock is used only when the time query fails.
-- The generated code is masked in the logs.
-- The code changes every 30 seconds, so generate it right before the step that uses it.
+- Codes are generated using Steam server time via `ITwoFactorService/QueryTime`, falling back to the runner clock if the request fails.
+- Both `shared-secret` and the generated `code` are masked in workflow logs.
+- Codes rotate every 30 seconds; run this step immediately before the step that consumes `code`.
 
-> Anyone with the shared secret can keep generating codes. Use the secret of a dedicated Steam account that is only allowed to upload builds.
+> Anyone with `shared-secret` can generate valid Steam Guard codes. Use a dedicated Steam account restricted to build uploads.
 
 ## License
 
