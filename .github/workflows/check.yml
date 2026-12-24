@@ -26,6 +26,11 @@ jobs:
 
       - run: pnpm check
 
+      - run: pnpm build
+
+      - name: Check that dist is up to date
+        run: git diff --exit-code -- dist
+
   run:
     strategy:
       matrix:

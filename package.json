@@ -1,16 +1,37 @@
 {
   "name": "steam-totp",
+  "version": "0.1.0",
+  "description": "A GitHub Action for generating Steam Guard codes.",
   "private": true,
   "type": "module",
-  "license": "MIT",
   "scripts": {
-    "check": "prettier --check . && tsc && node --test",
-    "format": "prettier --write ."
+    "build": "ncc build src/main.ts -o dist/main --minify",
+    "check": "pnpm format:check && pnpm typecheck && pnpm test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "github-actions",
+    "steam",
+    "steam-guard",
+    "totp"
+  ],
+  "author": "insd47",
+  "license": "MIT",
+  "packageManager": "pnpm@10.24.0",
+  "dependencies": {
+    "@actions/core": "^1.11.1"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "prettier": "^3.6.0",
-    "typescript": "^5.9.0"
+    "@vercel/ncc": "^0.38.4",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
   },
-  "packageManager": "pnpm@12.4.1"
+  "engines": {
+    "node": "24.x"
+  }
 }

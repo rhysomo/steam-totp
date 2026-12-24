@@ -1,6 +1,5 @@
-import { randomUUID } from 'node:crypto';
-import { appendFileSync } from 'node:fs';
-import { authCode } from './totp.ts';
+import * as core from '@actions/core';
+import { authCode } from './totp.js';
 
 /** Steam 서버의 현재 시각을 초 단위로 읽습니다. */
 async function steamTime(): Promise<number> {
@@ -8,14 +7,16 @@ async function steamTime(): Promise<number> {
     method: 'POST',
     headers: { 'Content-Length': '0' },
   });
-  if (!response.ok) throw new Error(`Steam time query failed with HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`Steam time query failed with HTTP ${response.status}.`);
 
   const body = (await response.json()) as { response: { server_time: string } };
   return Number(body.response.server_time);
 }
 
 async function main(): Promise<void> {
-  const sharedSecret = (process.env['INPUT_SHARED-SECRET'] ?? '').trim();
+  const sharedSecret = core.getInput('shared-secret', { required: true });
+  core.setSecret(sharedSecret);
+
   if (sharedSecret.length !== 28 || !sharedSecret.endsWith('=')) {
     throw new Error('shared-secret must be the 28-character Base64 shared_secret of a maFile.');
   }
@@ -24,13 +25,8 @@ async function main(): Promise<void> {
   const time = await steamTime().catch(() => Math.floor(Date.now() / 1000));
   const code = authCode(sharedSecret, time);
 
-  console.log(`::add-mask::${code}`);
-
-  const delimiter = `output-${randomUUID()}`;
-  appendFileSync(process.env.GITHUB_OUTPUT!, `code<<${delimiter}\n${code}\n${delimiter}\n`);
+  core.setSecret(code);
+  core.setOutput('code', code);
 }
 
-main().catch((error: unknown) => {
-  console.log(`::error::${error instanceof Error ? error.message : String(error)}`);
-  process.exitCode = 1;
-});
+main().catch((error: unknown) => core.setFailed(error instanceof Error ? error : String(error)));

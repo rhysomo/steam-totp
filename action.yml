@@ -12,7 +12,7 @@ outputs:
 
 runs:
   using: node24
-  main: index.ts
+  main: dist/main/index.js
 
 branding:
   icon: key
