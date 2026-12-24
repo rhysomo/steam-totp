@@ -1,11 +1,11 @@
 {
   "name": "steam-totp",
   "version": "0.1.0",
-  "description": "A GitHub Action for generating Steam Guard codes.",
+  "description": "GitHub Action that generates Steam Guard codes from a shared secret",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "ncc build src/main.ts -o dist/main --minify",
+    "build": "ncc build src/main.ts -o dist/main",
     "check": "pnpm format:check && pnpm typecheck && pnpm test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
