@@ -1,8 +1,6 @@
 import { createHmac } from 'node:crypto';
 
-const alphabet = '23456789BCDFGHJKMNPQRTVWXY';
-
-/** Steam Guard 인증 코드를 만듭니다. `sharedSecret`은 Base64, `time`은 초 단위 유닉스 시각입니다. */
+// `sharedSecret` is Base64 and `time` is a Unix time in seconds.
 export function authCode(sharedSecret: string, time: number): string {
   const counter = Buffer.alloc(8);
   counter.writeUInt32BE(Math.floor(time / 30), 4);
@@ -18,3 +16,5 @@ export function authCode(sharedSecret: string, time: number): string {
 
   return code;
 }
+
+const alphabet = '23456789BCDFGHJKMNPQRTVWXY';
