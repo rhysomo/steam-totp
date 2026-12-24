@@ -1,0 +1,16 @@
+{
+  "name": "steam-totp",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "prettier --check . && tsc && node --test",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "prettier": "^3.6.0",
+    "typescript": "^5.9.0"
+  },
+  "packageManager": "pnpm@12.4.1"
+}

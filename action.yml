@@ -1,0 +1,19 @@
+name: Steam TOTP
+description: Generates a Steam Guard code from a shared secret, for signing in to Steam in a workflow.
+
+inputs:
+  shared-secret:
+    description: Steam Guard shared secret (Base64). The shared_secret value of a maFile.
+    required: true
+
+outputs:
+  code:
+    description: Steam Guard code, valid for 30 seconds.
+
+runs:
+  using: node24
+  main: index.ts
+
+branding:
+  icon: key
+  color: blue

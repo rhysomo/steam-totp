@@ -1,0 +1,47 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm check
+
+  run:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - id: totp
+        uses: ./
+        with:
+          shared-secret: ajaAo1u5desqHNM408MgONoEIas=
+
+      - shell: bash
+        env:
+          CODE: ${{ steps.totp.outputs.code }}
+        run: '[[ "$CODE" =~ ^[2-9BCDFGHJKMNPQRTVWXY]{5}$ ]]'
