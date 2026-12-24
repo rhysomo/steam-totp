@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
 
-// `sharedSecret` is Base64 and `time` is a Unix time in seconds.
+// sharedSecret: Base64-encoded secret, time: Unix timestamp in seconds.
 export function authCode(sharedSecret: string, time: number): string {
   const counter = Buffer.alloc(8);
   counter.writeUInt32BE(Math.floor(time / 30), 4);
