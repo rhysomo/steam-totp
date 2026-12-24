@@ -1,8 +1,8 @@
 # Steam TOTP
 
-Steam Guard 공유 비밀값으로 인증 코드를 만듭니다. 워크플로에서 Steam에 로그인할 때 씁니다.
+Generates a Steam Guard code from a shared secret. Intended for workflows that sign in to Steam.
 
-## 사용법
+## Usage
 
 ```yaml
 deploy-steam:
@@ -23,26 +23,26 @@ deploy-steam:
         depot1Path: StandaloneWindows64
 ```
 
-## 입력값
+## Inputs
 
-| 이름            | 설명                                                             |
-| --------------- | ---------------------------------------------------------------- |
-| `shared-secret` | Steam Guard 공유 비밀값 (Base64). maFile의 `shared_secret`입니다 |
+| Name            | Description                                                               |
+| --------------- | ------------------------------------------------------------------------- |
+| `shared-secret` | Steam Guard shared secret (Base64). The `shared_secret` value of a maFile |
 
-## 출력값
+## Outputs
 
-| 이름   | 설명                       |
-| ------ | -------------------------- |
-| `code` | 30초 동안 유효한 인증 코드 |
+| Name   | Description                            |
+| ------ | -------------------------------------- |
+| `code` | Steam Guard code, valid for 30 seconds |
 
-## 요구 사항 및 동작
+## Requirements and behavior
 
-- 코드는 Steam 서버의 시각으로 계산합니다. 시각 조회에 실패했을 때만 러너의 시계를 씁니다.
-- 만든 코드는 로그에서 가려집니다.
-- 코드는 30초 구간마다 바뀌므로, 코드를 쓰는 스텝 바로 앞에서 만들어 주세요.
+- The code is computed from the time of the Steam servers. The runner's clock is used only when the time query fails.
+- The generated code is masked in the logs.
+- The code changes every 30 seconds, so generate it right before the step that uses it.
 
-> 공유 비밀값이 있으면 인증 코드를 계속 만들 수 있습니다. 빌드 업로드 권한만 가진 전용 Steam 계정의 값을 쓰기를 권장합니다.
+> Anyone with the shared secret can keep generating codes. Use the secret of a dedicated Steam account that is only allowed to upload builds.
 
-## 라이선스
+## License
 
 [MIT](LICENSE)
