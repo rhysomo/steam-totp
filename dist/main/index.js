@@ -27431,7 +27431,7 @@ var core = __nccwpck_require__(6966);
 var external_node_crypto_ = __nccwpck_require__(7598);
 ;// CONCATENATED MODULE: ./src/totp.ts
 
-// `sharedSecret` is Base64 and `time` is a Unix time in seconds.
+// sharedSecret: Base64-encoded secret, time: Unix timestamp in seconds.
 function authCode(sharedSecret, time) {
     const counter = Buffer.alloc(8);
     counter.writeUInt32BE(Math.floor(time / 30), 4);
@@ -27453,9 +27453,9 @@ async function main() {
     const sharedSecret = core.getInput('shared-secret', { required: true });
     core.setSecret(sharedSecret);
     if (sharedSecret.length !== 28 || !sharedSecret.endsWith('=')) {
-        throw new Error('shared-secret must be the 28-character Base64 shared_secret of a maFile.');
+        throw new Error('Invalid shared-secret: expected a 28-character Base64 string.');
     }
-    // Steam validates codes against its own clock; use the runner's clock only when the query fails.
+    // Use Steam server time to match Steam validation; fall back to local time on failure.
     const time = await steamTime().catch(() => Math.floor(Date.now() / 1000));
     const code = authCode(sharedSecret, time);
     core.setSecret(code);
